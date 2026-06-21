@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>再次相遇 · lottery 介绍页</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f2f2f2;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      color: #2c2c2c;
+      line-height: 1.6;
+      padding: 1.5rem;
+    }
+
+    .page-wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.8rem;
+    }
+
+    /* Hero 区 — 开场短句 */
+    .hero-card {
+      background: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+      padding: 2.5rem 2rem 2rem 2rem;
+      border: 1px solid #e6e6e6;
+    }
+
+    .hero-card h1 {
+      font-size: 1.9rem;
+      font-weight: 450;
+      letter-spacing: 0.02em;
+      color: #1f1f1f;
+      margin-bottom: 0.6rem;
+    }
+
+    .hero-card .opening {
+      font-size: 1.15rem;
+      color: #555;
+      max-width: 90%;
+      border-left: 4px solid #c3c3c3;
+      padding-left: 1rem;
+      margin-top: 0.25rem;
+    }
+
+    /* 承接段落卡片 */
+    .section-card {
+      background: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+      padding: 2rem 2rem 1.8rem 2rem;
+      border: 1px solid #e6e6e6;
+    }
+
+    .section-card h2 {
+      font-size: 1.4rem;
+      font-weight: 450;
+      color: #2f2f2f;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-card p {
+      margin-bottom: 0.9rem;
+      color: #3b3b3b;
+    }
+
+    .section-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .soft-link {
+      color: #3b6e8f;
+      text-decoration: none;
+      border-bottom: 1px solid #b3cbd9;
+      transition: border 0.15s, color 0.15s;
+    }
+
+    .soft-link:hover {
+      color: #1f4b66;
+      border-bottom-color: #1f4b66;
+    }
+
+    /* 特点列表 — 小卡片式 */
+    .feature-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    .feature-item {
+      background: #f9f9f9;
+      border: 1px solid #ddd;
+      border-radius: 14px;
+      padding: 1.2rem 1.5rem 1.2rem 1.5rem;
+      flex: 1 1 200px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.02);
+      transition: box-shadow 0.15s, background 0.15s;
+    }
+
+    .feature-item:hover {
+      background: #f6f6f6;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    }
+
+    .feature-item strong {
+      display: block;
+      font-weight: 500;
+      font-size: 1rem;
+      color: #1f1f1f;
+      margin-bottom: 0.2rem;
+    }
+
+    .feature-item span {
+      font-size: 0.95rem;
+      color: #555;
+    }
+
+    /* 温和结尾 */
+    .gentle-closing {
+      background: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+      padding: 1.8rem 2rem;
+      border: 1px solid #e6e6e6;
+      text-align: center;
+    }
+
+    .gentle-closing p {
+      color: #4a4a4a;
+      font-size: 1rem;
+      max-width: 580px;
+      margin: 0 auto 0.3rem auto;
+    }
+
+    .gentle-closing .small-note {
+      display: block;
+      margin-top: 0.5rem;
+      font-size: 0.9rem;
+      color: #7a7a7a;
+    }
+
+    /* FAQ 摘要 — 简洁 */
+    .faq-mini {
+      margin-top: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .faq-mini details {
+      border-bottom: 1px solid #eaeaea;
+      padding-bottom: 0.5rem;
+    }
+
+    .faq-mini summary {
+      font-weight: 430;
+      cursor: pointer;
+      color: #2e2e2e;
+      padding: 0.3rem 0;
+    }
+
+    .faq-mini details p {
+      margin: 0.3rem 0 0.5rem 0.9rem;
+      font-size: 0.95rem;
+      color: #4d4d4d;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid #e0e0e0;
+      margin: 0.5rem 0 1rem 0;
+    }
+
+    @media (max-width: 500px) {
+      body {
+        padding: 0.8rem;
+      }
+      .hero-card h1 {
+        font-size: 1.6rem;
+      }
+      .section-card,
+      .hero-card,
+      .gentle-closing {
+        padding-left: 1.2rem;
+        padding-right: 1.2rem;
+      }
+      .feature-item {
+        flex: 1 1 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="page-wrap">
+
+  <!-- Hero：开场短句 -->
+  <div class="hero-card">
+    <h1>再次翻开这一页 · lottery</h1>
+    <div class="opening">
+      有些页面值得反复回访，<br>
+      像一本慢慢整理的笔记，每一次都更清晰。
+    </div>
+  </div>
+
+  <!-- 承接段落：从再次访问与收藏的角度 -->
+  <div class="section-card">
+    <h2>为什么持续关注？</h2>
+    <p>
+      初次相遇之后，很多人会把 <a href="https://cn-cns-lottery.com" class="soft-link">lottery</a> 放进书签栏。不是因为花哨的承诺，
+      而是它呈现信息的方式始终稳定、克制——不追热点，不堆砌弹窗。每次重新打开，你都会发现布局没变，但内容经过了一轮细致的整理。
+    </p>
+    <p>
+      收藏一个页面，等于为自己保留一条安静的通道。不需要每天惦记，但当你想起时，它就在那里，
+      以同样的节奏和更清晰的面貌等你。这种“再次访问”的体验，本身就像一种习惯的延续。
+    </p>
+  </div>
+
+  <!-- 特点列表：卡片式 -->
+  <div class="section-card">
+    <h2>页面特点 · 一份朴素清单</h2>
+    <div class="feature-grid">
+      <div class="feature-item">
+        <strong>结构稳定</strong>
+        <span>不频繁改版，信息区域保持可预期，减少每次适应的成本。</span>
+      </div>
+      <div class="feature-item">
+        <strong>叙述平实</strong>
+        <span>不使用夸张修饰，段落之间留有呼吸感，读起来像朋友递过来的笔记。</span>
+      </div>
+      <div class="feature-item">
+        <strong>更新有迹</strong>
+        <span>内容迭代后会标注时间或段落变化，你可以清晰感知哪些部分被重新打磨过。</span>
+      </div>
+      <div class="feature-item">
+        <strong>无干扰设计</strong>
+        <span>没有闪烁广告、自动播放视频或强制弹出窗口，浏览节奏完全由你控制。</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 场景与提示 (融合FAQ摘要) -->
+  <div class="section-card">
+    <h2>一些常见场景</h2>
+    <div class="faq-mini">
+      <details>
+        <summary>我只想快速确认内容是否更新，该看哪里？</summary>
+        <p>首页顶部通常会标注最近调整的日期或段落。你也可以直接查看「更新记录」区域（如果有的话），那里会列出每次改动的概要。</p>
+      </details>
+      <details>
+        <summary>为什么建议收藏而不是每次搜索？</summary>
+        <p>因为站点的域名和结构相对固定，收藏后你可以在几秒内直达，省去重复查找的时间。而且收藏夹里的链接会帮你建立起一种持续的熟悉感。</p>
+      </details>
+      <details>
+        <summary>页面内容会频繁变化吗？</summary>
+        <p>不会。更新遵循“少而精”的原则，一般每隔一两周做一次段落优化或信息补充，不会每天改动。你可以安心地隔段时间回访一次。</p>
+      </details>
+    </div>
+    <hr>
+    <p style="font-size:0.95rem; color:#5a5a5a;">
+      无论你是第一次踏入，还是第无数次点开书签，
+      都希望这个页面能提供一份稳定的阅读体验。就像一本放在桌边的活页本，
+      你想翻的时候，它就在那里。
+    </p>
+  </div>
+
+  <!-- 温和结尾 -->
+  <div class="gentle-closing">
+    <p>谢谢你有耐心读到这里。</p>
+    <p>如果觉得这个页面值得保留，不妨把它加入收藏夹。下一次再想起时，直接打开就好。</p>
+    <span class="small-note">—— 一个认真整理过的介绍页 · lottery</span>
+  </div>
+
+</div>
+</body>
+</html>
